@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2 class="fw-bold mb-0">
+            Chat History
+        </h2>
+        <small class="text-muted">
+            Previous questions and answers
+        </small>
+    </div>
+
+    <a href="{% url 'home' %}"
+       class="btn btn-outline-secondary">
+
+        Back to Dashboard
+
+    </a>
+
+</div>
+
+{% if chats %}
+
+    {% for chat in chats %}
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+
+            <span class="badge bg-primary">
+                Question #{{ forloop.counter }}
+            </span>
+
+            <small class="text-muted">
+                {{ chat.created_at|date:"d M Y, h:i A" }}
+            </small>
+
+        </div>
+
+        <div class="card-body">
+
+            <h5 class="text-primary">
+                Question
+            </h5>
+
+            <p class="mb-4">
+                {{ chat.question }}
+            </p>
+
+            <h5 class="text-success">
+                Answer
+            </h5>
+
+            <p class="mb-0">
+                {{ chat.answer }}
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-body text-center py-5">
+
+        <h4 class="text-muted">
+            No Chat History Available
+        </h4>
+
+        <p class="text-secondary">
+            Ask questions about your documents to see history here.
+        </p>
+
+        <a href="{% url 'ask_document' %}"
+           class="btn btn-primary">
+
+            Ask Your First Question
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

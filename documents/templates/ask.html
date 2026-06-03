@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Ask Question</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button
+class="btn btn-primary">
+
+Ask
+
+</button>
+
+</form>
+
+<hr>
+
+{% if answer %}
+
+<div class="card">
+
+<div class="card-body">
+
+<h4>Answer</h4>
+
+<p>{{ answer }}</p>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<div class="card-body">
+
+<h5>Sources</h5>
+
+<ul>
+
+{% for source in sources %}
+
+<li>{{ source }}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

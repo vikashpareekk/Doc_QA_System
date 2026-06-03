@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <a href="{% url 'upload_document' %}"
+           class="btn btn-primary w-100 p-3">
+            Upload Document
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a href="{% url 'ask_document' %}"
+           class="btn btn-success w-100 p-3">
+            Ask Question
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a href="{% url 'history' %}"
+           class="btn btn-dark w-100 p-3">
+            Chat History
+        </a>
+    </div>
+
+</div>
+
+<hr>
+
+<h2>Uploaded Documents</h2>
+
+{% if documents %}
+
+    {% for document in documents %}
+
+        <div class="card mb-3">
+
+            <div class="card-body">
+
+                <h5>{{ document.file.name }}</h5>
+
+                <p>
+                    Uploaded:
+                    {{ document.uploaded_at }}
+                </p>
+
+                <a href="{{ document.file.url }}"
+                   target="_blank"
+                   class="btn btn-outline-primary">
+
+                    View Document
+
+                </a>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="alert alert-info">
+
+        No documents uploaded yet.
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

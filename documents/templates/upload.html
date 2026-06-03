@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8 col-lg-6">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-primary text-white text-center">
+
+                <h3 class="mb-0">
+                    Upload Document
+                </h3>
+
+            </div>
+
+            <div class="card-body p-4">
+
+                <form method="POST"
+                      enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+
+                            Select Document
+
+                        </label>
+
+                        {{ form.file }}
+
+                        <div class="form-text">
+
+                            Supported formats:
+                            PDF, DOCX, TXT, CSV
+
+                        </div>
+
+                    </div>
+
+                    <div class="d-grid gap-2">
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg">
+
+                            Upload Document
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="card-footer text-center">
+
+                <a href="{% url 'home' %}"
+                   class="btn btn-outline-secondary">
+
+                    ← Back to Dashboard
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
